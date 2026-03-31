@@ -7,6 +7,7 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Blogs } from './collections/Blogs'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -18,15 +19,21 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+
+  // ✅ ALL COLLECTIONS
+  collections: [Users, Media, Blogs],
+
   editor: lexicalEditor(),
+
   secret: process.env.PAYLOAD_SECRET || '',
-  typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
-  },
+
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
   }),
+
+  // ✅ IMPORTANT (CORS FIX)
+  cors: ['http://localhost:3001'],
+
   sharp,
   plugins: [],
 })
